@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "node vite-cli.mjs",
+    "build": "tsc -b && node vite-cli.mjs build",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "preview": "node vite-cli.mjs preview",
     "test": "vitest run",
     "test:watch": "vitest"
   },

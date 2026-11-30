@@ -25,11 +25,11 @@ interface DecodedCache {
 // ── Vite plugin ───────────────────────────────────────────────────────────────
 
 function browserMockAssetsPlugin(): Plugin {
-  const assetsDir = path.resolve(__dirname, 'public/assets');
+  const assetsDir = path.resolve(import.meta.dirname, 'public/assets');
   // Default for production builds; configResolved below rewrites this to
   // track the actual build.outDir, so vite build calls that override outDir
   // (e.g. the build-subpath integration test) still receive the JSON sidecars.
-  let distAssetsDir = path.resolve(__dirname, '../dist/webview/assets');
+  let distAssetsDir = path.resolve(import.meta.dirname, '../dist/webview/assets');
 
   const cache: DecodedCache = {
     floors: null,
