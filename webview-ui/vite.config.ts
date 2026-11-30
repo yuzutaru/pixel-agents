@@ -120,6 +120,39 @@ export default defineConfig({
   build: {
     outDir: '../dist/webview',
     emptyOutDir: true,
+    rolldownOptions: {
+      output: {
+        // Split the big third-party libraries out of the app chunk so the
+        // bundle stays cacheable and under Vite's 500 kB warning threshold.
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react',
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 3,
+            },
+            {
+              name: 'xterm',
+              test: /node_modules[\\/]@xterm[\\/]/,
+              priority: 3,
+            },
+            {
+              // The wardrobe art is inlined as data URIs (~230 kB). Keep it in
+              // its own chunk so the main app stays under the size warning.
+              name: 'wardrobe-art',
+              test: /characters[\\/]art[\\/].*\.png/,
+              priority: 2,
+            },
+            {
+              name: 'vendor',
+              test: /node_modules[\\/]/,
+              priority: 1,
+              minSize: 40_000,
+            },
+          ],
+        },
+      },
+    },
   },
   base: './',
 });
